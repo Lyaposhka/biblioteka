@@ -8,8 +8,8 @@ app.secret_key = 'f1l2a3s4h5'
 
 
 ADMIN_CREDENTIALS = {
-    "login": "admin",
-    "password": "admin"
+    'login': 'admin',
+    'password': 'admin'
 }
 
 
