@@ -43,8 +43,9 @@ def test_login2():
 # 2 отправка get-запроса к url-адресу \logout
 # 3 метод для чтения и изменения содержимого сессии
 def test_logout():
-    test_login1()
     client = app.test_client()
+    with client.session_transaction() as session:
+        session['logged_in'] = True
     client.get('/logout')
     with client.session_transaction() as session:
         assert 'logged_in' not in session
